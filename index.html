@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Parul Birthday Ultimate Final 😎</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<style>
+body{
+margin:0;
+background:linear-gradient(135deg,#141E30,#243B55);
+color:white;
+font-family:Comic Sans MS, cursive;
+text-align:center;
+overflow:hidden;
+}
+
+/* PASSWORD */
+#passwordScreen{
+position:fixed;
+width:100%;
+height:100%;
+background:black;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+z-index:9999;
+}
+
+input{
+padding:10px;
+border-radius:20px;
+border:none;
+text-align:center;
+}
+
+button{
+padding:10px 20px;
+border:none;
+border-radius:20px;
+background:#FFD700;
+cursor:pointer;
+margin:5px;
+font-weight:bold;
+}
+
+/* MAIN */
+.container{
+padding:20px;
+}
+
+#moodBar{
+width:80%;
+height:20px;
+background:#555;
+margin:20px auto;
+border-radius:20px;
+overflow:hidden;
+}
+
+#moodFill{
+height:100%;
+width:10%;
+background:lime;
+transition:width 0.5s;
+}
+
+#surprises{
+display:none;
+margin-top:20px;
+}
+
+.box{
+display:inline-block;
+width:80px;
+height:80px;
+background:gold;
+margin:10px;
+border-radius:10px;
+line-height:80px;
+cursor:pointer;
+font-size:30px;
+transition:0.3s;
+}
+
+.box:hover{
+transform:scale(1.1);
+}
+
+/* Jump animation */
+.jump{
+animation:jump 0.5s;
+}
+
+@keyframes jump{
+0%{transform:translateY(0);}
+50%{transform:translateY(-20px);}
+100%{transform:translateY(0);}
+}
+
+/* Glow animation */
+.glow{
+box-shadow:0 0 20px yellow,0 0 40px orange;
+}
+
+/* Full screen celebration */
+.celebrate{
+animation:bgflash 0.5s alternate 6;
+}
+
+@keyframes bgflash{
+from{background:#141E30;}
+to{background:#ff4081;}
+}
+
+#message{
+margin-top:20px;
+font-size:18px;
+color:#ffeb3b;
+min-height:40px;
+}
+</style>
+</head>
+
+<body>
+
+<div id="passwordScreen">
+<h2>🔐 Enter Secret Password</h2>
+<input type="password" id="pass">
+<br><br>
+<button onclick="checkPass()">Enter</button>
+<p id="error"></p>
+</div>
+
+<div class="container">
+
+<h1>😂 Parul Mood Control Panel 😂</h1>
+
+<button onclick="increaseMood()">🎭 Increase Parul Mood</button>
+
+<div id="moodBar">
+<div id="moodFill"></div>
+</div>
+
+<p id="moodText">Mood Level: Normal 😌</p>
+
+<div id="surprises">
+<h2>🎁 5 Surprise Boxes 🎁</h2>
+<div class="box" onclick="openBox(0,this)">🎁</div>
+<div class="box" onclick="openBox(1,this)">🎁</div>
+<div class="box" onclick="openBox(2,this)">🎁</div>
+<div class="box" onclick="openBox(3,this)">🎁</div>
+<div class="box" onclick="openBox(4,this)">🎁</div>
+</div>
+
+<p id="message"></p>
+
+</div>
+
+<script>
+
+let mood = 10;
+
+function checkPass(){
+let correct="parul123";
+let user=document.getElementById("pass").value;
+
+if(user===correct){
+document.getElementById("passwordScreen").style.display="none";
+}else{
+document.getElementById("error").innerText="Wrong Password 😜";
+}
+}
+
+function increaseMood(){
+mood += 20;
+if(mood > 100) mood = 100;
+
+document.getElementById("moodFill").style.width = mood + "%";
+
+if(mood===100){
+document.getElementById("surprises").style.display="block";
+}
+}
+
+let messages=[
+"Best friend level unlocked 💛",
+"Tu meri hasi ki permanent reason hai 😂",
+"Tu special hai, seriously 💖",
+"Support system 24/7 available 😎",
+"Happy Birthday Drama Queen 😜🔥"
+];
+
+function openBox(index,element){
+document.getElementById("message").innerText = messages[index];
+
+if(index===0){
+confetti({particleCount:150,spread:100});
+}
+
+if(index===1){
+let hearts = setInterval(()=>{
+confetti({particleCount:20,spread:60,origin:{y:0}});
+},200);
+setTimeout(()=>clearInterval(hearts),2000);
+}
+
+if(index===2){
+confetti({particleCount:300,spread:200});
+}
+
+if(index===3){
+element.classList.add("jump");
+element.classList.add("glow");
+setTimeout(()=>{
+element.classList.remove("jump");
+},500);
+}
+
+if(index===4){
+document.body.classList.add("celebrate");
+confetti({particleCount:400,spread:360});
+setTimeout(()=>{
+document.body.classList.remove("celebrate");
+},3000);
+}
+}
+
+</script>
+
+</body>
+</html>
